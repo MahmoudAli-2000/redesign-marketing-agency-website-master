@@ -265,7 +265,7 @@ export function MarketingPlans() {
         text="Choose the plan that fits your business goals and budget."
       />
       <section className="relative z-10 pb-20">
-        <div className="mx-auto grid max-w-7xl gap-8 px-5 md:grid-cols-3">
+        <div className="mx-auto grid max-w-5xl gap-6 px-5 md:grid-cols-3">
           {PLANS.map((p, k) => (
             <Reveal key={p.name} delay={k * 0.12} y={60}>
               <Tilt max={7} className="h-full rounded-[2rem]">

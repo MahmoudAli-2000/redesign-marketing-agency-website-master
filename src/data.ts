@@ -38,7 +38,6 @@ export const NAV = [
       { label: "Social Media", to: "/services/social-media" },
       { label: "Paid ADS", to: "/services/paid-ads" },
       { label: "Website", to: "/services/website" },
-      { label: "Marketing Plans", to: "/services/marketing-plans" },
       { label: "Media Production", to: "/services/media-production" },
     ],
   },
