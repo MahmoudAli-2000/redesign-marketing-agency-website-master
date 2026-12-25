@@ -7,7 +7,7 @@ import {
   useSpring,
   useMotionTemplate,
 } from "motion/react";
-import { ChevronDown, Mail, MapPin, Menu, Phone, X, ArrowUp } from "lucide-react";
+import { ChevronDown, Mail, MapPin, Menu, Moon, Phone, Sun, X, ArrowUp } from "lucide-react";
 import { Link } from "../router";
 import { COMPANY, NAV, img } from "../data";
 import { cn } from "../utils/cn";
@@ -15,6 +15,32 @@ import { intro } from "../intro";
 import { FacebookIcon, InstagramIcon, WhatsAppIcon } from "./ui";
 
 const logoLight = img("logo-light.png");
+const logoDark = img("logo.png");
+
+function BrandLogo({ className, alt }: { className: string; alt: string }) {
+  return (
+    <>
+      <img src={logoLight} alt={alt} className={cn("logo-for-dark", className)} />
+      <img src={logoDark} alt={alt} className={cn("logo-for-light", className)} />
+    </>
+  );
+}
+
+function ThemeToggle({ theme, onToggle }: { theme: "dark" | "light"; onToggle: () => void }) {
+  const nextTheme = theme === "light" ? "dark" : "light";
+  return (
+    <button
+      type="button"
+      onClick={onToggle}
+      aria-label={`Switch to ${nextTheme} theme`}
+      aria-pressed={theme === "light"}
+      title={`Switch to ${nextTheme} theme`}
+      className="grid h-11 w-11 shrink-0 place-items-center rounded-full border border-white/15 bg-white/5 text-brand transition-colors hover:border-brand hover:bg-brand/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+    >
+      {theme === "light" ? <Moon className="h-5 w-5" /> : <Sun className="h-5 w-5" />}
+    </button>
+  );
+}
 
 /* ---------- Preloader ---------- */
 export function Preloader() {
@@ -33,14 +59,14 @@ export function Preloader() {
           initial={{ clipPath: "inset(0 0 0% 0)" }}
           className="fixed inset-0 z-[100] flex flex-col items-center justify-center bg-ink"
         >
-          <motion.img
-            src={logoLight}
-            alt="Next Step Solutions"
+          <motion.div
             initial={{ scale: 0.6, opacity: 0, rotate: -8 }}
             animate={{ scale: 1, opacity: 1, rotate: 0 }}
             transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
             className="w-56"
-          />
+          >
+            <BrandLogo alt="Next Step Solutions" className="w-full" />
+          </motion.div>
           <div className="mt-8 h-[3px] w-56 overflow-hidden rounded-full bg-white/10">
             <motion.div
               initial={{ width: "0%" }}
@@ -86,6 +112,9 @@ export function Navbar({ path }: { path: string }) {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const [drop, setDrop] = useState(false);
+  const [theme, setTheme] = useState<"dark" | "light">(() =>
+    document.documentElement.dataset.theme === "light" ? "light" : "dark"
+  );
 
   useEffect(() => {
     const on = () => setScrolled(window.scrollY > 40);
@@ -100,9 +129,19 @@ export function Navbar({ path }: { path: string }) {
   useEffect(() => {
     document.body.style.overflow = open ? "hidden" : "";
   }, [open]);
+  useEffect(() => {
+    document.documentElement.dataset.theme = theme;
+    document.documentElement.style.colorScheme = theme;
+    localStorage.setItem("next-step-theme", theme);
+    document.querySelector('meta[name="theme-color"]')?.setAttribute(
+      "content",
+      theme === "light" ? "#f4f7fb" : "#060912"
+    );
+  }, [theme]);
 
   const isActive = (to: string, children?: { to: string }[]) =>
     to === path || (children?.some((c) => c.to === path) ?? false);
+  const toggleTheme = () => setTheme((current) => (current === "light" ? "dark" : "light"));
 
   return (
     <>
@@ -121,7 +160,7 @@ export function Navbar({ path }: { path: string }) {
           )}
         >
           <Link to="/" className="shrink-0">
-            <img src={logoLight} alt="Next Step Solutions" className="h-11 w-auto" />
+            <BrandLogo alt="Next Step Solutions" className="h-11 w-auto" />
           </Link>
 
           <nav className="hidden items-center gap-1 xl:flex">
@@ -199,6 +238,7 @@ export function Navbar({ path }: { path: string }) {
             >
               <WhatsAppIcon className="h-4 w-4" /> Let’s Talk
             </a>
+            <ThemeToggle theme={theme} onToggle={toggleTheme} />
             <button
               onClick={() => setOpen(true)}
               aria-label="Open menu"
@@ -221,14 +261,17 @@ export function Navbar({ path }: { path: string }) {
             className="fixed inset-0 z-[60] overflow-y-auto bg-ink-2 px-6 pb-10 pt-6 xl:hidden"
           >
             <div className="flex items-center justify-between">
-              <img src={logoLight} alt="" className="h-11" />
-              <button
-                onClick={() => setOpen(false)}
-                aria-label="Close menu"
-                className="grid h-11 w-11 place-items-center rounded-full border border-white/15 text-white"
-              >
-                <X className="h-5 w-5" />
-              </button>
+              <BrandLogo alt="Next Step Solutions" className="h-11" />
+              <div className="flex items-center gap-2">
+                <ThemeToggle theme={theme} onToggle={toggleTheme} />
+                <button
+                  onClick={() => setOpen(false)}
+                  aria-label="Close menu"
+                  className="grid h-11 w-11 place-items-center rounded-full border border-white/15 text-white"
+                >
+                  <X className="h-5 w-5" />
+                </button>
+              </div>
             </div>
             <div className="mt-10 flex flex-col gap-1">
               {NAV.map((n, i) => (
@@ -313,7 +356,7 @@ export function Footer() {
       <div className="mx-auto grid max-w-7xl gap-12 px-5 py-16 sm:grid-cols-2 lg:grid-cols-4">
         <div>
           <Link to="/">
-            <img src={logoLight} alt="Next Step Solutions" className="h-14" />
+            <BrandLogo alt="Next Step Solutions" className="h-14" />
           </Link>
           <p className="mt-5 text-sm leading-relaxed text-slate-400">
             Every brand deserves to take its next step towards growth, innovation, and success.

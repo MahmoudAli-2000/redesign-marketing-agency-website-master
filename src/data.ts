@@ -1,6 +1,6 @@
 const g = import.meta.glob("./assets/design/*.webp", { eager: true, import: "default" }) as Record<string, string>;
 const c = import.meta.glob("./assets/clients/*.webp", { eager: true, import: "default" }) as Record<string, string>;
-const t = import.meta.glob("./assets/team/*.webp", { eager: true, import: "default" }) as Record<string, string>;
+const t = import.meta.glob("./assets/team/*.{webp,jpg,png}", { eager: true, import: "default" }) as Record<string, string>;
 const r = import.meta.glob("./assets/testimonials/*.webp", { eager: true, import: "default" }) as Record<string, string>;
 const a = import.meta.glob("./assets/*.{webp,png}", { eager: true, import: "default" }) as Record<string, string>;
 
@@ -85,13 +85,19 @@ export const TEAM = [
   { name: "Mohamed Hassany", role: "CEO & Founder", bio: "With strong leadership, Mohamed drives the company’s vision and growth.", img: pick(t, "founder11.webp"), links: { tiktok: "https://www.tiktok.com/@mohamedhassany29", facebook: "https://www.facebook.com/share/1CBqyAD8e5/", instagram: "https://www.instagram.com/mohamed7assany" } },
   { name: "Hajer Ezz", role: "Social Media Specialist", img: pick(t, "team3.webp") },
   { name: "Sara Wael", role: "Media Byer", img: pick(t, "team-4.webp") },
-  { name: "Kholod Elsharkawy", role: "Content Creator", links: { instagram: "https://www.instagram.com/kholod.elsharkawy" } },
+  { name: "Kholod Elsharkawy", role: "Content Creator", img: pick(t, "kholod-elsharkawy.png"), links: { instagram: "https://www.instagram.com/kholod.elsharkawy" } },
   { name: "Aleic Trave", role: "Graphic Designer", img: pick(t, "team-6.webp") },
   { name: "Salah Abdelfadeel", role: "Account Manager", img: pick(t, "salah.webp"), links: { instagram: "https://www.instagram.com/p/DgdE-kalZVt/" } },
 ] as Member[];
 
-// Saudi team: replace each entry with the real name, role and photo.
-export const SAUDI_TEAM: Member[] = Array.from({ length: 6 }, () => ({ name: "Team Member", role: "Role to be added" }));
+export const SAUDI_TEAM: Member[] = [
+  { name: "Mohammad Hamdan", role: "Associate Creative Director", img: pick(t, "saudi-mohammad-hamdan.jpg") },
+  { name: "Ahmad Jarrar", role: "Associate Director Performance Marketing", img: pick(t, "saudi-ahmad-jarrar.jpg") },
+  { name: "Meghana Surendranath", role: "Sr. Manager Performance Marketing", img: pick(t, "saudi-meghana-surendranath.jpg") },
+  { name: "Mortada Jaber", role: "Team Member", img: pick(t, "saudi-mortada-jaber.jpg") },
+  { name: "Hala Youssef", role: "Team Member", img: pick(t, "saudi-hala-youssef.jpg") },
+  { name: "Ahmad Al Frejihat", role: "Team Member", img: pick(t, "saudi-ahmad-al-frejahat.jpg") },
+];
 
 const clientNames: Record<number, string> = {
   1: "Hurghada Expert Real Estate", 2: "Tito Travel", 3: "SOLIMANI COFFEE", 4: "Plaza Real Estate & Marketing",

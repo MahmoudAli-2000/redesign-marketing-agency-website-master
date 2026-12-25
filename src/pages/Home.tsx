@@ -76,7 +76,7 @@ function Hero() {
           />
         </AnimatePresence>
       </motion.div>
-      <div className="absolute inset-0 -z-20 bg-gradient-to-b from-ink/70 via-ink/60 to-ink" />
+      <div className="hero-backdrop absolute inset-0 -z-20 bg-gradient-to-b from-ink/70 via-ink/60 to-ink" />
       <div className="absolute inset-0 -z-20 bg-[radial-gradient(ellipse_at_30%_40%,rgba(124,92,255,0.25),transparent_60%)]" />
       <div className="grid-bg absolute inset-0 -z-10" />
 
