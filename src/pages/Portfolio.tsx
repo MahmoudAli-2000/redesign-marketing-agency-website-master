@@ -5,7 +5,7 @@ import { Link } from "../router";
 import { PageHero, Reveal } from "../components/ui";
 import { Lightbox } from "../components/Lightbox";
 import { CTA } from "./Home";
-import { CLIENTS } from "../data";
+import { CLIENTS, WEBSITES } from "../data";
 
 export default function Portfolio() {
   const [idx, setIdx] = useState<number | null>(null);
@@ -62,6 +62,29 @@ export default function Portfolio() {
                   </div>
                 </motion.button>
               </Reveal>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="relative z-10 pb-20">
+        <div className="mx-auto max-w-7xl px-5">
+          <h2 className="mb-10 text-center font-display text-3xl font-bold text-white sm:text-4xl">Our Websites</h2>
+          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {WEBSITES.map((w) => (
+              <a
+                key={w.url}
+                href={w.url}
+                target="_blank"
+                rel="noreferrer"
+                className="block overflow-hidden rounded-3xl border border-white/10 bg-white/5 transition-colors hover:border-brand"
+              >
+                <img src={w.img} alt={w.name} loading="lazy" className="aspect-video w-full object-cover" />
+                <div className="p-5">
+                  <h3 className="font-display text-lg font-semibold text-white">{w.name}</h3>
+                  <p className="mt-1 text-sm text-slate-400">{w.text}</p>
+                </div>
+              </a>
             ))}
           </div>
         </div>

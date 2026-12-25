@@ -78,14 +78,20 @@ export const STATS = [
   { value: 350, suffix: "+", label: "Websites & Campaigns", sub: "Built and launched successfully" },
 ];
 
+export type Member = { name: string; role: string; bio?: string; img?: string; links?: { tiktok?: string; facebook?: string; instagram?: string } };
+
 export const TEAM = [
   { name: "Mahmoud Ali", role: "Software Developer", img: pick(t, "team2.webp"), links: { tiktok: "https://www.tiktok.com/@mohamedhassany29", facebook: "https://www.facebook.com/mahmoud.ali.762594/", instagram: "https://www.instagram.com/mahmoud.ali._.2000/" } },
   { name: "Mohamed Hassany", role: "CEO & Founder", bio: "With strong leadership, Mohamed drives the company’s vision and growth.", img: pick(t, "founder11.webp"), links: { tiktok: "https://www.tiktok.com/@mohamedhassany29", facebook: "https://www.facebook.com/share/1CBqyAD8e5/", instagram: "https://www.instagram.com/mohamed7assany" } },
   { name: "Hajer Ezz", role: "Social Media Specialist", img: pick(t, "team3.webp") },
   { name: "Sara Wael", role: "Media Byer", img: pick(t, "team-4.webp") },
-  { name: "Jhon Yoen", role: "Content Creator", img: pick(t, "team-3.webp") },
+  { name: "Kholod Elsharkawy", role: "Content Creator", links: { instagram: "https://www.instagram.com/kholod.elsharkawy" } },
   { name: "Aleic Trave", role: "Graphic Designer", img: pick(t, "team-6.webp") },
-] as { name: string; role: string; bio?: string; img: string; links?: { tiktok: string; facebook: string; instagram: string } }[];
+  { name: "Salah Abdelfadeel", role: "Account Manager", img: pick(t, "salah.webp"), links: { instagram: "https://www.instagram.com/p/DgdE-kalZVt/" } },
+] as Member[];
+
+// Saudi team: replace each entry with the real name, role and photo.
+export const SAUDI_TEAM: Member[] = Array.from({ length: 6 }, () => ({ name: "Team Member", role: "Role to be added" }));
 
 const clientNames: Record<number, string> = {
   1: "Hurghada Expert Real Estate", 2: "Tito Travel", 3: "SOLIMANI COFFEE", 4: "Plaza Real Estate & Marketing",
@@ -106,6 +112,7 @@ export const CLIENTS = Array.from({ length: 31 }, (_, i) => i + 1).map((n) => ({
 export const DESIGNS = Array.from({ length: 39 }, (_, i) => ({ img: pick(g, `d${i + 1}.webp`), n: i + 1 }));
 
 export const WEBSITES = [
+  { name: "Trophy Catch Hurghada", text: "Fishing trips booking website in Hurghada", url: "https://www.trophycatchhurghada.com/home", img: img("web-trophycatch.webp") },
   { name: "egyptsoultravel", text: "A modern travel and tour systems", url: "https://en.egyptsoultravel.com/cairo", img: img("web1.webp") },
   { name: "EAGLETRAVELEGYPT", text: "An innovative travel and tour booking platform", url: "https://eagletravelegypt.net/", img: img("web2.webp") },
   { name: "egyptiansuntours", text: "Smart solution for organizing trips and tours", url: "https://egyptiansuntours.com/", img: img("web3.webp") },

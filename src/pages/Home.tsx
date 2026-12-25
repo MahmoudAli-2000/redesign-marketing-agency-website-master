@@ -30,7 +30,7 @@ import {
   Tilt,
 } from "../components/ui";
 import { intro } from "../intro";
-import { CLIENTS, COMPANY, HERO_SLIDES, SERVICES, STATS, TEAM, WHY, img } from "../data";
+import { CLIENTS, COMPANY, HERO_SLIDES, SERVICES, STATS, TEAM, SAUDI_TEAM, WHY, img, type Member } from "../data";
 
 const ICONS = {
   pages: LayoutTemplate,
@@ -504,17 +504,36 @@ function Team() {
           text="Meet our professional and creative team who work passionately to deliver the best results"
           gradientFrom={1}
         />
+        <TeamGrid members={TEAM} />
+
+        <h3 className="mb-10 mt-24 text-center font-display text-3xl font-bold text-white sm:text-4xl">
+          Our Saudi Arabia Team
+        </h3>
+        <TeamGrid members={SAUDI_TEAM} />
+      </div>
+    </section>
+  );
+}
+
+function TeamGrid({ members }: { members: Member[] }) {
+  return (
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {TEAM.map((m, k) => (
-            <Reveal key={m.name} delay={(k % 3) * 0.1}>
+          {members.map((m, k) => (
+            <Reveal key={k} delay={(k % 3) * 0.1}>
               <Tilt max={7} className="group overflow-hidden rounded-3xl">
                 <div className="relative aspect-[4/5] overflow-hidden rounded-3xl border border-white/10 bg-ink-3">
+                  {m.img ? (
                   <img
                     src={m.img}
                     alt={m.name}
                     loading="lazy"
                     className="h-full w-full object-cover grayscale transition-all duration-700 group-hover:scale-110 group-hover:grayscale-0"
                   />
+                  ) : (
+                    <div aria-hidden className="grid h-full place-items-center font-display text-6xl font-bold text-white/15">
+                      {m.name.split(" ").map((w) => w[0]).join("")}
+                    </div>
+                  )}
                   <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/20 to-transparent" />
                   <div className="absolute inset-x-0 bottom-0 p-6">
                     <h5 className="font-display text-2xl font-bold text-white">{m.name}</h5>
@@ -530,7 +549,7 @@ function Team() {
                           { I: TikTokIcon, h: m.links.tiktok, l: "TikTok" },
                           { I: FacebookIcon, h: m.links.facebook, l: "Facebook" },
                           { I: InstagramIcon, h: m.links.instagram, l: "Instagram" },
-                        ].map(({ I, h, l }) => (
+                        ].filter(({ h }) => h).map(({ I, h, l }) => (
                           <a
                             key={l}
                             href={h}
@@ -550,8 +569,6 @@ function Team() {
             </Reveal>
           ))}
         </div>
-      </div>
-    </section>
   );
 }
 
